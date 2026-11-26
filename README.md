@@ -7,7 +7,7 @@
 
 **Integrantes:**
 - Giovanna Gabrielle Albuquerque de Moura
-- Leandro
+- Leandro Sizilio
 - João Victor
 
 ---
@@ -20,9 +20,9 @@ O seminário tem três partes:
 
 | # | Artefato | Onde está |
 |---|---|---|
-| 1 | Guia de estudo (teoria e prática do heapsort) | Slides da apresentação: `slides/` |
-| 2 | Situação-problema e solução em Java | Enunciado abaixo e código em `src/` |
-| 3 | Apresentação | `slides/` (até 30 minutos, em 02/12) |
+| 1 | Guia de estudo (teoria e prática do heapsort) | Slides da apresentação: [`Slides/Heapsort_Seminario.pdf`](Slides/Heapsort_Seminario.pdf) |
+| 2 | Situação-problema e solução em Java | Enunciado abaixo, entrada em [`entradas/exemplo.txt`](entradas/exemplo.txt) e código em [`src/`](src/main/java/br/com/edl20262) |
+| 3 | Apresentação | [`Slides/Heapsort_Seminario.pdf`](Slides/Heapsort_Seminario.pdf) (até 30 minutos, em 02/12) |
 
 O guia foi feito para um colega que nunca viu o assunto. Ele explica o que é um heap, como a árvore é guardada dentro de um vetor, as duas fases do heapsort com simulação passo a passo, o código em Java, a complexidade e a comparação com outros métodos de ordenação.
 
@@ -31,15 +31,15 @@ O guia foi feito para um colega que nunca viu o assunto. Ele explica o que é um
 ```
 .
 ├── README.md
-├── slides/
+├── Slides/
 │   └── Heapsort_Seminario.pdf         # guia de estudo + apresentação
 ├── entradas/
-│   └── exemplo.txt                     # entrada de exemplo do problema
+│   └── exemplo.txt                    # entrada de exemplo do problema
 └── src/main/java/br/com/edl20262/
     ├── estruturas/
-    │   └── HeapSort.java               # o algoritmo (int[] e versão genérica com Comparator)
+    │   └── HeapSort.java              # o algoritmo (int[] e versão genérica com Comparator)
     └── aplicacoes/lanche/
-        └── FilaLanche.java             # solução da situação-problema
+        └── FilaLanche.java            # solução da situação-problema
 ```
 
 ---
@@ -123,14 +123,34 @@ Imprima os ids dos alunos que recebem lanche, um por linha, na ordem de atendime
 
 ## Como executar
 
-Na pasta `src/main/java`:
+**Pré-requisito:** JDK instalado (`javac` e `java` disponíveis no terminal).
+
+Clone o repositório e entre na pasta do projeto:
 
 ```bash
-javac br/com/edl20262/estruturas/HeapSort.java br/com/edl20262/aplicacoes/lanche/FilaLanche.java
-java br.com.edl20262.aplicacoes.lanche.FilaLanche < ../../../entradas/exemplo.txt
+git clone https://github.com/LeandroSizilio/Heap.git
+cd Heap
 ```
 
-Também é possível rodar sem o arquivo e colar a entrada no terminal.
+### Compilar (a partir da raiz do repositório)
+
+```bash
+javac -d out src/main/java/br/com/edl20262/estruturas/HeapSort.java src/main/java/br/com/edl20262/aplicacoes/lanche/FilaLanche.java
+```
+
+### Executar com a entrada de exemplo
+
+**Linux / macOS / Git Bash:**
+```bash
+java -cp out br.com.edl20262.aplicacoes.lanche.FilaLanche < entradas/exemplo.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+Get-Content entradas/exemplo.txt | java -cp out br.com.edl20262.aplicacoes.lanche.FilaLanche
+```
+
+Também é possível rodar sem redirecionamento (`java -cp out br.com.edl20262.aplicacoes.lanche.FilaLanche`) e digitar ou colar a entrada diretamente no terminal.
 
 ---
 
